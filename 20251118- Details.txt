@@ -1,0 +1,152 @@
+Test 1:
+	Groups 1 and 4 in series on  port 1
+	4 ferrits between controller and first station
+	using terminator 1
+	the exact same conig as yesterday, except the terminator MIGHT have been replaced (yesterday might have used terminator 2) (i took both terminators to disassemble, but didnt look at the one on the array. Inside terminator 1 the PCB had come loose. So, if that was the one on the array yesteradya, it could have impacted the results
+
+	system not able to configure. restarted controller once
+
+	looking at the log file, it seems like SN 11 is repeatedly havnig trouble, and i guess ultimately preventing teh array from configuring at all
+
+Test 2:
+	same test as above, but NO termination (to simulate what might have happened yesterday if terminator was one the array)
+
+	seeing similar behavor of the array compared with yesterady
+	SN 46, 88, 90, and 99 are flickering red/green way more than other statsions, and they are reported by the GUI to be having trouble.
+	
+Test 3:
+
+	Trying terminator 2
+	otherwise nothign is changed
+
+	No flickering if station LEDS like before
+	No stations being reported as 'bad'
+	GUI tried a few times to set things up but was not sucessful
+
+Test 4:
+
+	Moved SN 68 back to its 'normal' spot in the array (it had been placed right before the termination, because yesterady it was acting up)
+
+	Still using terminator 2
+	still not able to enumerate the array. restarted controller once
+
+Test 5:
+
+	same test as before, except the two arrays are connected with 'wire nuts' instead of the grey and orange clips
+	had to cut off soldered tips from the end of group 1. Not sure if the wires were connected back in with the same polarity with the wire nuts.
+
+	If this works, reverse the polarity of this connection.
+	Same behavior as last test.. did one controller restart.
+
+
+Test 6:
+	exact same test but the changed the wire number connector polarity
+
+	Behavior looks the same as last test
+
+	In the last few tests the very last two stations on the array take longer to reboot when the controller has connectoed and is restarting the array. All the other stations turn off, then come on blue (the bootloader) then go great when the main app runs. These last two, and one more in teh middle of that group seem to have a 'delayed' restart? The blue light takes a few seconds more to come online?
+
+
+Test 7:
+
+	same as last time, but trying terminator 1
+	same result as before (but look at the log files)
+
+Test 8:
+
+	Using decade box set to 120 ohms (with inline dc blocking caps)
+	same before as a the last few tests
+	
+Test 9:
+
+	decade box set to 200 ohms
+	similar resutls (array cant configure)
+	
+	(Chat GPT says that test 8 and 9 are essenitally identical)
+
+Test 10
+	decade box set to 500 ohms
+
+	it seems like things got a lot further.. lots of it looks like the stations got enumerated
+	while setting acquisiton settings SN 88, 90, and 99 were blinking red a lot, indicating bad packets?
+
+	SN 67 was reported by the GUI for having an issue
+	had to kill teh GUI, it was just looping in the setting acquisition parameters
+
+Test 11
+	decade box set to 1k
+
+	it looked like the whole 2nd group (group 4, furthest from the controller) was able to get configured, and maybe half of group 1?
+
+Test 12
+
+	decade box still set to 1k. Move ferrite clamps to right where the array connection is (still using the wire nuts). Clamps are on the controller side of that connection
+	seemed to make little difference. the second half of the arrar (group 4) seemed to get correctly configued, but only a few from the group 1 did.
+
+Test 13
+	decade box still set to 1k. same as before, but also adding 4 ferrite clamps on the far side of the array connection
+
+	seems smilar to previous test.. maybe a few more stations for conifgured, but need to review log files
+	seems like 
+
+Test 14
+
+	decade box set to 2k
+	ferrites still in place
+
+	still seeing some stations take longer to boot up after array is power cycled by the GUI
+	GUI reported 'fatal timeout' on SN 46
+
+Test 15
+
+	decade box set to 3k
+
+	entire 2nd group (group 4) is getting enumerated and set up.. only a few on the first group
+
+Test 16
+	recreating Test 13 to test reproducibility 
+
+
+Test 17
+
+	removing ALL ferrite clamps (from around array connection point)
+
+Test 18
+
+	change array connection back to grey and orange clamp device
+	
+Test 19
+
+	Add ferrite clamps back (for on each side of array connection)
+
+
+Test 20
+	running Test 19 again, just for testing reproducibility 	
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
